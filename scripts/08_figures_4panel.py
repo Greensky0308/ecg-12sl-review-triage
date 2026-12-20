@@ -1,7 +1,7 @@
 """Figures v2: 5 figures x 4 panels (a-d), PDF + TIF.
 
 Run: python3 08_figures_4panel.py
-Output: out/figures4/
+Output: 03_输出/figures4/
 """
 import json
 import os
@@ -75,7 +75,7 @@ def fig1():
     boxes = [
         (0.80, "PTB-XL v1.0.3  ·  21,799 ECGs / 18,869 patients\n+ PTB-XL+ 12SL v243  ·  statements 100% coverage"),
         (0.48, "Patient-disjoint frozen split\nTrain folds 1-8: 17,418 (events 7,379)\nValidation fold 9: 2,183 (962)  ·  Test fold 10: 2,198 (976)"),
-        (0.16, "Major discordance = 12SL vs physician\nA miss 2,793  ·  B over 1,266  ·  C swap 5,258  =  9,317 (42.7%)"),
+        (0.16, "Major discordance = 12SL vs physician\nA miss 2,793  ·  B over 1,266  ·  Type C 5,258  =  9,317 (42.7%)"),
     ]
     for yy, txt in boxes:
         b = FancyBboxPatch((0.03, yy - 0.11), 0.94, 0.22, boxstyle="round,pad=0.02,rounding_size=0.02",
@@ -89,7 +89,7 @@ def fig1():
 
     ax = axes[0, 1]
     counts = [2793, 1266, 5258, 4268, 8214]
-    names = ["A miss", "B over", "C swap", "agree\nmajor", "agree\nnormal"]
+    names = ["A miss", "B over", "Type C", "agree\nmajor", "agree\nnormal"]
     cols = [OK["red"], OK["orange"], OK["blue"], OK["sky"], OK["grey"]]
     ax.bar(range(5), counts, color=cols)
     for i, v in enumerate(counts):
@@ -345,7 +345,7 @@ def fig4():
                 "noise_any": "Noise flag present", "noise_none": "No noise flag",
                 "year<=1992": "De-identified year <=1992", "year>=1993": "De-identified year >=1993",
                 "type_A_miss": "Type A miss", "type_B_over": "Type B over",
-                "type_C_swap": "Type C swap"}
+                "type_C_swap": "Type C"}
     ax.set_yticks(yy)
     ax.set_yticklabels([sg_label.get(x, x) for x in sg["subgroup_type"]], fontsize=5.3)
     ax.set_xlabel("Recall at 20% budget (%)")
@@ -384,7 +384,7 @@ def fig5():
     fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.6))
 
     keys = ["y_A_miss", "y_B_over", "y_C_swap"]
-    labs = ["Type A (miss)", "Type B (over)", "Type C (swap)"]
+    labs = ["Type A (miss)", "Type B (over)", "Type C"]
     any_model = [float(ts[(ts.split == "test") & (ts.model_target == "y_discord")
                           & (ts.eval_target == k)]["recall"].iloc[0]) * 100 for k in keys]
     spec_model = [float(ts[(ts.split == "test") & (ts.model_target == k)

@@ -37,7 +37,7 @@ python3 scripts/01_build_features.py     # statement + measurement features -> o
 python3 scripts/02_signal_quality.py     # waveform quality features -> out/features/
 python3 scripts/03_triage_eval.py        # baselines + HGB triage model -> out/triage/
 python3 scripts/04_tte_eval.py           # target trial emulation -> out/triage/
-python3 scripts/05_validation_extras.py  # calibration, DCA, subgroups, external splits -> out/validation/
+python3 scripts/05_validation_extras.py  # calibration, DCA, subgroups, date-based holdout and site splits -> out/validation/
 python3 scripts/06_type_specific.py      # exploratory type-specific models -> out/type_specific/
 python3 scripts/09_ablation.py           # feature-block ablation -> out/ablation/
 python3 scripts/10_baseline_entropy.py   # physician-label baseline + entropy features -> out/baseline_entropy/

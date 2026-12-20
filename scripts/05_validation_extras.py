@@ -1,4 +1,4 @@
-"""Step 4 (W7-10): calibration, DCA, subgroups, sensitivity endpoints, time-external & site-external.
+"""Step 4 (W7-10): calibration, DCA, subgroups, sensitivity endpoints, date-based holdout & leave-one-site-out.
 
 Run: python3 05_validation_extras.py
 Outputs under out/validation/.
@@ -210,7 +210,7 @@ def main():
         json.dump(sens, f, indent=2)
     print("sensitivity:", json.dumps(sens, indent=2))
 
-    # ---------- time-external split ----------
+    # ---------- date-based held-out split ----------
     db2 = pd.read_csv(os.path.join(RAW, "ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
                                    "ptbxl_database.csv"), usecols=["ecg_id", "recording_date"])
     db2["recording_date"] = pd.to_datetime(db2["recording_date"])
@@ -240,7 +240,7 @@ def main():
     }
     with open(os.path.join(OUT, "date_holdout.json"), "w") as f:
         json.dump(te_ext, f, indent=2)
-    print("time-external:", json.dumps(te_ext, indent=2))
+    print("date-based holdout:", json.dumps(te_ext, indent=2))
 
     # ---------- leave-one-site-out for top 3 sites ----------
     loso = []
